@@ -3,735 +3,115 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>IA: Una Historia del Pensamiento Artificial</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;900&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+  <title>Historia de la IA</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
-  <!-- Canvas para partículas -->
-  <canvas id="particles-canvas"></canvas>
-
-  <!-- Barra de progreso de scroll -->
-  <div id="progress-bar"></div>
-
-  <!-- Navegación lateral -->
-  <nav id="side-nav">
-    <div class="nav-label">ERA</div>
-    <ul id="nav-dots"></ul>
-  </nav>
-
-  <!-- Botón scroll arriba -->
-  <button id="scroll-top" title="Volver arriba">↑</button>
-
-  <!-- HERO -->
-  <header id="hero">
-    <div class="hero-glow"></div>
-    <div class="hero-content">
-      <p class="hero-subtitle">El origen y evolución de</p>
-      <h1 class="hero-title">
-        <span class="title-line">INTELIGENCIA</span>
-        <span class="title-line accent">ARTIFICIAL</span>
-      </h1>
-      <p class="hero-desc">Desde los sueños de Ada Lovelace en 1843 hasta la era de los modelos de lenguaje. Un viaje a través del pensamiento humano más audaz.</p>
-      <div class="hero-cta">
-        <button id="start-journey">Comenzar el viaje ↓</button>
-        <span class="hero-count"><strong id="event-count">0</strong> hitos históricos</span>
-      </div>
-    </div>
-    <div class="hero-visual">
-      <div class="neural-ring ring-1"></div>
-      <div class="neural-ring ring-2"></div>
-      <div class="neural-ring ring-3"></div>
-      <div class="brain-icon">🧠</div>
-    </div>
+  <header>
+    <h1>🧠 Historia de la Inteligencia Artificial</h1>
+    <p>Desde Ada Lovelace hasta hoy</p>
   </header>
 
-  <!-- FILTROS / ERAS -->
-  <section id="filter-bar">
-    <div class="filter-inner">
-      <span class="filter-label">Filtrar por era:</span>
-      <button class="filter-btn active" data-era="all">Todas</button>
-      <button class="filter-btn" data-era="pioneros">Pioneros</button>
-      <button class="filter-btn" data-era="genesis">Génesis</button>
-      <button class="filter-btn" data-era="invierno">Inviernos</button>
-      <button class="filter-btn" data-era="renacimiento">Renacimiento</button>
-      <button class="filter-btn" data-era="moderna">Era Moderna</button>
-    </div>
-  </section>
+  <main>
 
-  <!-- TIMELINE -->
-  <main id="timeline">
-    <div class="timeline-spine"></div>
-
-    <!-- ============ PIONEROS ============ -->
-    <div class="era-marker" data-era="pioneros">
-      <span class="era-icon">⚙️</span>
-      <span>La Era de los Pioneros</span>
+    <div class="evento">
+      <div class="año">1843</div>
+      <div class="contenido">
+        <h2>Ada Lovelace — El primer algoritmo</h2>
+        <p>Ada Lovelace escribió el primer algoritmo para ser ejecutado por una máquina. Es considerada la primera programadora de la historia.</p>
+        <button onclick="mostrarMas(this)">Ver más</button>
+        <p class="extra">Trabajó con la Máquina Analítica de Charles Babbage y creyó que las máquinas podrían ir más allá de los números.</p>
+      </div>
     </div>
 
-    <article class="timeline-item left" data-era="pioneros" data-year="1843">
-      <div class="tl-connector"></div>
-      <div class="tl-node">
-        <div class="node-dot"></div>
-        <div class="node-year">1843</div>
+    <div class="evento">
+      <div class="año">1936</div>
+      <div class="contenido">
+        <h2>Alan Turing — La máquina universal</h2>
+        <p>Turing publicó su famoso paper donde describió una máquina capaz de ejecutar cualquier algoritmo. Es la base de toda la computación moderna.</p>
+        <button onclick="mostrarMas(this)">Ver más</button>
+        <p class="extra">Durante la Segunda Guerra Mundial, Turing descifró el código Enigma nazi, ayudando a acortar la guerra.</p>
       </div>
-      <div class="tl-card">
-        <div class="card-header">
-          <span class="card-tag">Matemáticas</span>
-          <span class="card-icon">👩‍💻</span>
-        </div>
-        <h2 class="card-title">Ada Lovelace y el Primer Algoritmo</h2>
-        <p class="card-body">Ada King, Condesa de Lovelace, traduce y amplía los apuntes de Luigi Menabrea sobre la Máquina Analítica de Charles Babbage. En sus notas, escribe el primer algoritmo diseñado para ser ejecutado por una máquina, calculando los números de Bernoulli. Anticipa que las máquinas podrían ir más allá de los números y componer música o manipular símbolos.</p>
-        <div class="card-quote">"La Máquina Analítica teje patrones algebraicos del mismo modo que el telar de Jacquard teje flores y hojas."</div>
-        <div class="card-impact">
-          <span class="impact-label">Impacto</span>
-          <div class="impact-stars">★★★★★</div>
-        </div>
-        <button class="card-expand">Leer más</button>
-        <div class="card-extra">
-          <p>Ada Lovelace es considerada la primera programadora de la historia. Su visión trascendió la mera aritmética: intuía que las máquinas podían convertirse en herramientas universales para cualquier proceso que pueda expresarse simbólicamente. Esta idea prefigura el concepto moderno de computación universal, propuesto por Turing un siglo después. El lenguaje de programación ADA fue nombrado en su honor por el Departamento de Defensa de los EE.UU. en 1980.</p>
-        </div>
-      </div>
-    </article>
-
-    <article class="timeline-item right" data-era="pioneros" data-year="1936">
-      <div class="tl-connector"></div>
-      <div class="tl-node">
-        <div class="node-dot"></div>
-        <div class="node-year">1936</div>
-      </div>
-      <div class="tl-card">
-        <div class="card-header">
-          <span class="card-tag">Computación Teórica</span>
-          <span class="card-icon">🔢</span>
-        </div>
-        <h2 class="card-title">Alan Turing y la Máquina Universal</h2>
-        <p class="card-body">Alan Turing publica "On Computable Numbers", donde introduce el concepto de la Máquina de Turing: un autómata abstracto capaz de simular cualquier algoritmo computable. Este paper sienta las bases teóricas de toda la computación moderna y define formalmente los límites del cómputo.</p>
-        <div class="card-impact">
-          <span class="impact-label">Impacto</span>
-          <div class="impact-stars">★★★★★</div>
-        </div>
-        <button class="card-expand">Leer más</button>
-        <div class="card-extra">
-          <p>Durante la Segunda Guerra Mundial, Turing lideró el equipo en Bletchley Park que descifró el código Enigma nazi, acortando significativamente el conflicto. Su trabajo en máquinas Bombe sentó precedentes para el hardware computacional. Su trágico final en 1954 contrasta con la magnitud de su legado: es frecuentemente citado como el padre de la informática y la inteligencia artificial.</p>
-        </div>
-      </div>
-    </article>
-
-    <article class="timeline-item left" data-era="pioneros" data-year="1943">
-      <div class="tl-connector"></div>
-      <div class="tl-node">
-        <div class="node-dot"></div>
-        <div class="node-year">1943</div>
-      </div>
-      <div class="tl-card">
-        <div class="card-header">
-          <span class="card-tag">Neurociencia Computacional</span>
-          <span class="card-icon">🧬</span>
-        </div>
-        <h2 class="card-title">McCulloch & Pitts: El Primer Modelo de Neurona</h2>
-        <p class="card-body">Warren McCulloch y Walter Pitts publican "A Logical Calculus of the Ideas Immanent in Nervous Activity", proponiendo el primer modelo matemático de una neurona artificial. Demuestran que redes de estas neuronas pueden computar cualquier función lógica, trazando el puente entre biología y lógica matemática.</p>
-        <div class="card-impact">
-          <span class="impact-label">Impacto</span>
-          <div class="impact-stars">★★★★★</div>
-        </div>
-        <button class="card-expand">Leer más</button>
-        <div class="card-extra">
-          <p>Este modelo, aunque simplificado, sentó las bases de las redes neuronales artificiales que dominarían la IA décadas después. McCulloch era neurocientífico y Pitts, un joven matemático autodidacta. Su colaboración representa la primera intersección profunda entre neurociencia y computación, un vínculo que permanece central en el campo hasta hoy.</p>
-        </div>
-      </div>
-    </article>
-
-    <article class="timeline-item right" data-era="pioneros" data-year="1950">
-      <div class="tl-connector"></div>
-      <div class="tl-node">
-        <div class="node-dot"></div>
-        <div class="node-year">1950</div>
-      </div>
-      <div class="tl-card">
-        <div class="card-header">
-          <span class="card-tag">Filosofía de la Mente</span>
-          <span class="card-icon">🤔</span>
-        </div>
-        <h2 class="card-title">El Test de Turing</h2>
-        <p class="card-body">Alan Turing publica "Computing Machinery and Intelligence", iniciando con la pregunta: "¿Pueden pensar las máquinas?" Propone el "Juego de la Imitación" —hoy conocido como Test de Turing— donde un evaluador humano no puede distinguir entre respuestas de una máquina y un humano. Define operacionalmente la inteligencia artificial.</p>
-        <div class="card-quote">"Propongo que consideremos la pregunta: ¿Pueden pensar las máquinas?"</div>
-        <div class="card-impact">
-          <span class="impact-label">Impacto</span>
-          <div class="impact-stars">★★★★★</div>
-        </div>
-        <button class="card-expand">Leer más</button>
-        <div class="card-extra">
-          <p>Este artículo también anticipa objeciones filosóficas que aún se debaten hoy: el "argumento de la conciencia", las objeciones matemáticas de Gödel, y la idea de que las máquinas solo hacen lo que se les programa. Turing refuta cada una con notable profundidad. Su test, aunque criticado, sigue siendo la referencia cultural más icónica de la inteligencia artificial.</p>
-        </div>
-      </div>
-    </article>
-
-    <!-- ============ GÉNESIS ============ -->
-    <div class="era-marker" data-era="genesis">
-      <span class="era-icon">🌟</span>
-      <span>El Nacimiento de la IA</span>
     </div>
 
-    <article class="timeline-item left" data-era="genesis" data-year="1956">
-      <div class="tl-connector"></div>
-      <div class="tl-node">
-        <div class="node-dot"></div>
-        <div class="node-year">1956</div>
+    <div class="evento">
+      <div class="año">1950</div>
+      <div class="contenido">
+        <h2>El Test de Turing</h2>
+        <p>Turing propuso una prueba: si un humano no puede distinguir si habla con una máquina o una persona, la máquina "piensa".</p>
+        <button onclick="mostrarMas(this)">Ver más</button>
+        <p class="extra">Esta pregunta filosófica sigue siendo debatida hoy en día con los modelos de lenguaje modernos.</p>
       </div>
-      <div class="tl-card">
-        <div class="card-header">
-          <span class="card-tag">Nacimiento Oficial</span>
-          <span class="card-icon">🎓</span>
-        </div>
-        <h2 class="card-title">Conferencia de Dartmouth: Nace la IA</h2>
-        <p class="card-body">John McCarthy organiza la Conferencia de Dartmouth junto a Marvin Minsky, Nathaniel Rochester y Claude Shannon. En este workshop de verano se acuña oficialmente el término "Inteligencia Artificial". McCarthy propone que "todo aspecto del aprendizaje puede en principio ser descrito con tanta precisión que puede hacerse que una máquina lo simule."</p>
-        <div class="card-impact">
-          <span class="impact-label">Impacto</span>
-          <div class="impact-stars">★★★★★</div>
-        </div>
-        <button class="card-expand">Leer más</button>
-        <div class="card-extra">
-          <p>Los participantes de Dartmouth se convertirían en los padres fundadores de la IA: McCarthy crearía LISP y el MIT AI Lab; Minsky cofundaría el MIT AI Lab y teorizaría sobre la mente; Shannon era el padre de la teoría de la información. La conferencia generó un optimismo desbordante que alimentaría —y luego sufriría— el primer gran ciclo de expectativas de la IA.</p>
-        </div>
-      </div>
-    </article>
-
-    <article class="timeline-item right" data-era="genesis" data-year="1957">
-      <div class="tl-connector"></div>
-      <div class="tl-node">
-        <div class="node-dot"></div>
-        <div class="node-year">1957</div>
-      </div>
-      <div class="tl-card">
-        <div class="card-header">
-          <span class="card-tag">Redes Neuronales</span>
-          <span class="card-icon">⚡</span>
-        </div>
-        <h2 class="card-title">El Perceptrón de Rosenblatt</h2>
-        <p class="card-body">Frank Rosenblatt del Cornell Aeronautical Laboratory inventa el Perceptrón, el primer algoritmo de aprendizaje automático para clasificación binaria implementado en hardware. El Mark I Perceptron era una máquina física con 400 fotocélulas. El New York Times declaró que era "el embrión de una computadora electrónica que... será capaz de caminar, hablar, ver, escribir y reproducirse."</p>
-        <div class="card-impact">
-          <span class="impact-label">Impacto</span>
-          <div class="impact-stars">★★★★☆</div>
-        </div>
-        <button class="card-expand">Leer más</button>
-        <div class="card-extra">
-          <p>El entusiasmo fue enorme, pero en 1969 Minsky y Papert publicaron "Perceptrons", demostrando sus limitaciones matemáticas (no podía resolver XOR). Esto contribuiría al primer "invierno de la IA". Décadas después, las redes multicapa con retropropagación superarían estas limitaciones, vindicando la visión original de Rosenblatt.</p>
-        </div>
-      </div>
-    </article>
-
-    <article class="timeline-item left" data-era="genesis" data-year="1966">
-      <div class="tl-connector"></div>
-      <div class="tl-node">
-        <div class="node-dot"></div>
-        <div class="node-year">1966</div>
-      </div>
-      <div class="tl-card">
-        <div class="card-header">
-          <span class="card-tag">Procesamiento del Lenguaje</span>
-          <span class="card-icon">💬</span>
-        </div>
-        <h2 class="card-title">ELIZA: El Primer Chatbot</h2>
-        <p class="card-body">Joseph Weizenbaum del MIT crea ELIZA, el primer programa de procesamiento del lenguaje natural. Su script más famoso, DOCTOR, simulaba a un psicoterapeuta rogeriano. El programa generó el sorprendente "efecto ELIZA": los usuarios proyectaban empatía y comprensión real en respuestas puramente mecánicas, anticipando los debates modernos sobre la percepción de la IA.</p>
-        <div class="card-impact">
-          <span class="impact-label">Impacto</span>
-          <div class="impact-stars">★★★★☆</div>
-        </div>
-        <button class="card-expand">Leer más</button>
-        <div class="card-extra">
-          <p>Weizenbaum quedó profundamente perturbado por cómo las personas se encariñaban con ELIZA, incluyendo a su propia secretaria. Esto lo llevó a escribir "Computer Power and Human Reason" (1976), uno de los primeros manifiestos críticos sobre los límites éticos de la IA. Irónicamente, el creador del primer chatbot se convirtió en uno de los primeros críticos de la IA.</p>
-        </div>
-      </div>
-    </article>
-
-    <!-- ============ PRIMER INVIERNO ============ -->
-    <div class="era-marker winter" data-era="invierno">
-      <span class="era-icon">❄️</span>
-      <span>Los Inviernos de la IA</span>
     </div>
 
-    <article class="timeline-item right" data-era="invierno" data-year="1969">
-      <div class="tl-connector"></div>
-      <div class="tl-node">
-        <div class="node-dot"></div>
-        <div class="node-year">1969</div>
+    <div class="evento">
+      <div class="año">1956</div>
+      <div class="contenido">
+        <h2>Nace el término "Inteligencia Artificial"</h2>
+        <p>John McCarthy organiza la Conferencia de Dartmouth y acuña oficialmente el término "Inteligencia Artificial".</p>
+        <button onclick="mostrarMas(this)">Ver más</button>
+        <p class="extra">Participaron Marvin Minsky, Claude Shannon y otros grandes del campo. Todos eran muy optimistas sobre el futuro.</p>
       </div>
-      <div class="tl-card winter-card">
-        <div class="card-header">
-          <span class="card-tag">Crisis</span>
-          <span class="card-icon">📉</span>
-        </div>
-        <h2 class="card-title">El Primer Invierno de la IA</h2>
-        <p class="card-body">El informe Lighthill (1973) critica duramente el progreso de la IA en Reino Unido. DARPA recorta masivamente financiamiento. Las promesas incumplidas, los límites del hardware y la imposibilidad de escalar los sistemas simbólicos generan desilusión generalizada. La IA entra en su primera "edad oscura" que dura hasta mediados de los 80.</p>
-        <div class="card-impact">
-          <span class="impact-label">Impacto</span>
-          <div class="impact-stars">★★★☆☆</div>
-        </div>
-        <button class="card-expand">Leer más</button>
-        <div class="card-extra">
-          <p>Las causas del primer invierno fueron múltiples: la incapacidad de los sistemas de IA de generalizar más allá de dominios estrechos, la explosión combinatoria de los espacios de búsqueda, y la falta de potencia computacional. El informe Lighthill fue especialmente devastador en UK, donde casi todos los proyectos de IA perdieron financiamiento gubernamental.</p>
-        </div>
-      </div>
-    </article>
-
-    <article class="timeline-item left" data-era="genesis" data-year="1980">
-      <div class="tl-connector"></div>
-      <div class="tl-node">
-        <div class="node-dot"></div>
-        <div class="node-year">1980</div>
-      </div>
-      <div class="tl-card">
-        <div class="card-header">
-          <span class="card-tag">IA Comercial</span>
-          <span class="card-icon">🏭</span>
-        </div>
-        <h2 class="card-title">El Boom de los Sistemas Expertos</h2>
-        <p class="card-body">Los Sistemas Expertos, especialmente XCON de DEC, generan millones de dólares en ahorros industriales. La IA simbólica vive un renacimiento comercial. Japón lanza el ambicioso Proyecto de Computadoras de 5ª Generación. El mercado de IA supera los 400 millones de dólares. La euforia regresa... temporalmente.</p>
-        <div class="card-impact">
-          <span class="impact-label">Impacto</span>
-          <div class="impact-stars">★★★☆☆</div>
-        </div>
-        <button class="card-expand">Leer más</button>
-        <div class="card-extra">
-          <p>Los sistemas expertos como MYCIN (diagnóstico médico) y DENDRAL (química orgánica) demostraron aplicaciones prácticas valiosas. Sin embargo, eran frágiles, costosos de mantener y no podían aprender. Para finales de los 80, el mercado colapsó cuando las empresas descubrieron que mantener bases de conocimiento era prohibitivamente caro, iniciando el segundo invierno.</p>
-        </div>
-      </div>
-    </article>
-
-    <article class="timeline-item right" data-era="invierno" data-year="1986">
-      <div class="tl-connector"></div>
-      <div class="tl-node">
-        <div class="node-dot"></div>
-        <div class="node-year">1986</div>
-      </div>
-      <div class="tl-card">
-        <div class="card-header">
-          <span class="card-tag">Breakthrough</span>
-          <span class="card-icon">🔄</span>
-        </div>
-        <h2 class="card-title">Retropropagación: Las Redes Reviven</h2>
-        <p class="card-body">Rumelhart, Hinton y Williams popularizan el algoritmo de retropropagación (backpropagation) en su paper "Learning representations by back-propagating errors". Por primera vez, las redes neuronales de múltiples capas pueden entrenarse eficientemente, superando las limitaciones que Minsky y Papert señalaron en 1969. Las redes neuronales renacen.</p>
-        <div class="card-impact">
-          <span class="impact-label">Impacto</span>
-          <div class="impact-stars">★★★★★</div>
-        </div>
-        <button class="card-expand">Leer más</button>
-        <div class="card-extra">
-          <p>Aunque el algoritmo de backpropagation había sido descubierto independientemente antes (Werbos en 1974), este paper lo hizo accesible y demostró su poder en problemas reales como el reconocimiento de patrones y la representación del lenguaje. Geoffrey Hinton, uno de los autores, recibiría el Premio Nobel de Física en 2024 por sus contribuciones al aprendizaje profundo.</p>
-        </div>
-      </div>
-    </article>
-
-    <!-- ============ RENACIMIENTO ============ -->
-    <div class="era-marker" data-era="renacimiento">
-      <span class="era-icon">🔥</span>
-      <span>El Renacimiento del Machine Learning</span>
     </div>
 
-    <article class="timeline-item left" data-era="renacimiento" data-year="1997">
-      <div class="tl-connector"></div>
-      <div class="tl-node">
-        <div class="node-dot"></div>
-        <div class="node-year">1997</div>
+    <div class="evento">
+      <div class="año">1966</div>
+      <div class="contenido">
+        <h2>ELIZA — El primer chatbot</h2>
+        <p>Joseph Weizenbaum crea ELIZA, un programa que simulaba ser un psicólogo. Fue el primer programa de conversación natural.</p>
+        <button onclick="mostrarMas(this)">Ver más</button>
+        <p class="extra">La gente se encariñaba con ELIZA pensando que entendía sus problemas, aunque solo seguía reglas simples.</p>
       </div>
-      <div class="tl-card">
-        <div class="card-header">
-          <span class="card-tag">Hito Cultural</span>
-          <span class="card-icon">♟️</span>
-        </div>
-        <h2 class="card-title">Deep Blue Vence a Kasparov</h2>
-        <p class="card-body">La supercomputadora Deep Blue de IBM derrota al campeón mundial de ajedrez Garry Kasparov en una partida de revancha por 3.5 a 2.5. Es la primera vez que una máquina vence a un campeón humano en condiciones de torneo formal. El evento conmocionó al mundo y fue portada de periódicos globales, marcando un momento psicológico clave en la percepción pública de la IA.</p>
-        <div class="card-impact">
-          <span class="impact-label">Impacto</span>
-          <div class="impact-stars">★★★★☆</div>
-        </div>
-        <button class="card-expand">Leer más</button>
-        <div class="card-extra">
-          <p>Kasparov acusó a IBM de hacer trampa, alegando que las jugadas de Deep Blue mostraban "inteligencia sobrehumana" en momentos específicos. IBM nunca permitió un análisis completo de los logs del juego y desarmó la máquina, lo que alimentó la controversia. Años después, Kasparov reconoció la legitimidad de la derrota y se convirtió en un defensor de la IA como herramienta para mejorar el pensamiento humano.</p>
-        </div>
-      </div>
-    </article>
-
-    <article class="timeline-item right" data-era="renacimiento" data-year="1998">
-      <div class="tl-connector"></div>
-      <div class="tl-node">
-        <div class="node-dot"></div>
-        <div class="node-year">1998</div>
-      </div>
-      <div class="tl-card">
-        <div class="card-header">
-          <span class="card-tag">Visión Artificial</span>
-          <span class="card-icon">👁️</span>
-        </div>
-        <h2 class="card-title">LeNet-5: El Origen del Deep Learning Visual</h2>
-        <p class="card-body">Yann LeCun y su equipo en Bell Labs desarrollan LeNet-5, una red neuronal convolucional que reconoce dígitos manuscritos con precisión del 99.2%. Es desplegada comercialmente para leer cheques bancarios en EE.UU., procesando el 10% de los cheques del país. Establece la arquitectura CNN que dominaría la visión artificial décadas después.</p>
-        <div class="card-impact">
-          <span class="impact-label">Impacto</span>
-          <div class="impact-stars">★★★★★</div>
-        </div>
-        <button class="card-expand">Leer más</button>
-        <div class="card-extra">
-          <p>Las redes convolucionales (CNNs) de LeCun inspiraron directamente a AlexNet en 2012, que desencadenaría la revolución del deep learning. LeCun ganó el Premio Turing en 2018 junto a Hinton y Bengio. Sus ideas sobre el aprendizaje auto-supervisado siguen siendo centrales en la IA contemporánea. Actualmente es Chief AI Scientist en Meta.</p>
-        </div>
-      </div>
-    </article>
-
-    <article class="timeline-item left" data-era="renacimiento" data-year="2006">
-      <div class="tl-connector"></div>
-      <div class="tl-node">
-        <div class="node-dot"></div>
-        <div class="node-year">2006</div>
-      </div>
-      <div class="tl-card">
-        <div class="card-header">
-          <span class="card-tag">Deep Learning</span>
-          <span class="card-icon">🌊</span>
-        </div>
-        <h2 class="card-title">Hinton y el Renacimiento del Deep Learning</h2>
-        <p class="card-body">Geoffrey Hinton publica papers sobre Redes de Creencias Profundas (Deep Belief Networks) y el entrenamiento capa por capa usando máquinas de Boltzmann restringidas (RBMs). Junto a Yoshua Bengio y Yann LeCun, acuña el término "Deep Learning" y lanza el renacimiento moderno del campo, superando décadas de escepticismo sobre las redes profundas.</p>
-        <div class="card-impact">
-          <span class="impact-label">Impacto</span>
-          <div class="impact-stars">★★★★★</div>
-        </div>
-        <button class="card-expand">Leer más</button>
-        <div class="card-extra">
-          <p>Hinton, Bengio y LeCun formarían el núcleo del "Canadian AI Institute" (CIFAR), que financió investigación en deep learning cuando nadie más lo hacía. Esta inversión contrarian durante el segundo invierno de la IA fue crucial. Los tres compartirían el Premio Turing 2018, el "Nobel de la computación", por sus contribuciones fundamentales al aprendizaje profundo.</p>
-        </div>
-      </div>
-    </article>
-
-    <article class="timeline-item right" data-era="renacimiento" data-year="2011">
-      <div class="tl-connector"></div>
-      <div class="tl-node">
-        <div class="node-dot"></div>
-        <div class="node-year">2011</div>
-      </div>
-      <div class="tl-card">
-        <div class="card-header">
-          <span class="card-tag">IA Conversacional</span>
-          <span class="card-icon">🎙️</span>
-        </div>
-        <h2 class="card-title">Watson & Siri: La IA Entra al Hogar</h2>
-        <p class="card-body">IBM Watson derrota a los campeones humanos Ken Jennings y Brad Rutter en Jeopardy! con $77,147 vs $24,000. Semanas después, Apple lanza Siri con el iPhone 4S, el primer asistente virtual de masas. Por primera vez, millones de personas interactúan diariamente con IA conversacional. La IA sale de los laboratorios y entra a la cultura popular.</p>
-        <div class="card-impact">
-          <span class="impact-label">Impacto</span>
-          <div class="impact-stars">★★★★☆</div>
-        </div>
-        <button class="card-expand">Leer más</button>
-        <div class="card-extra">
-          <p>Watson utilizaba una arquitectura híbrida: búsqueda de información, NLP, machine learning y lógica simbólica. Su victoria en Jeopardy! requirió entender humor, metáforas, juegos de palabras y contexto cultural —capacidades que se creían exclusivamente humanas. Siri, desarrollada originalmente en el SRI International con financiamiento DARPA, fue adquirida por Apple en 2010 por $200 millones.</p>
-        </div>
-      </div>
-    </article>
-
-    <article class="timeline-item left" data-era="renacimiento" data-year="2012">
-      <div class="tl-connector"></div>
-      <div class="tl-node">
-        <div class="node-dot"></div>
-        <div class="node-year">2012</div>
-      </div>
-      <div class="tl-card highlight-card">
-        <div class="card-header">
-          <span class="card-tag">⚡ Punto de Quiebre</span>
-          <span class="card-icon">🏆</span>
-        </div>
-        <h2 class="card-title">AlexNet: La Revolución que Cambió Todo</h2>
-        <p class="card-body">Alex Krizhevsky, Ilya Sutskever y Geoffrey Hinton presentan AlexNet en la competencia ImageNet. Su tasa de error del 15.3% supera al segundo lugar por 10.8 puntos porcentuales —un margen sin precedentes. Usando GPUs NVIDIA y ReLU activations, demuestra que el deep learning puede escalar. Comienza la carrera armamentista de la IA moderna.</p>
-        <div class="card-quote">"Fue como si el mundo entero de la visión artificial hubiera cambiado en un año."</div>
-        <div class="card-impact">
-          <span class="impact-label">Impacto</span>
-          <div class="impact-stars">★★★★★</div>
-        </div>
-        <button class="card-expand">Leer más</button>
-        <div class="card-extra">
-          <p>AlexNet usó dos GPUs GTX 580 con 3GB de VRAM —hoy cualquier smartphone tiene más potencia— y entrenó durante 5 días. Su arquitectura (capas conv, max-pooling, dropout, ReLU) se convirtió en el estándar. Tras el paper, Google, Facebook, Baidu y Microsoft contrataron masivamente a investigadores de deep learning, disparando salarios a niveles sin precedente en la academia.</p>
-        </div>
-      </div>
-    </article>
-
-    <!-- ============ ERA MODERNA ============ -->
-    <div class="era-marker moderna" data-era="moderna">
-      <span class="era-icon">🚀</span>
-      <span>La Era de los Modelos Fundacionales</span>
     </div>
 
-    <article class="timeline-item right" data-era="moderna" data-year="2014">
-      <div class="tl-connector"></div>
-      <div class="tl-node">
-        <div class="node-dot"></div>
-        <div class="node-year">2014</div>
+    <div class="evento">
+      <div class="año">1997</div>
+      <div class="contenido">
+        <h2>Deep Blue vence al campeón de ajedrez</h2>
+        <p>La computadora Deep Blue de IBM derrota al campeón mundial Garry Kasparov. Fue un hito enorme para la IA.</p>
+        <button onclick="mostrarMas(this)">Ver más</button>
+        <p class="extra">Kasparov acusó a IBM de hacer trampa. Fue portada de periódicos en todo el mundo.</p>
       </div>
-      <div class="tl-card">
-        <div class="card-header">
-          <span class="card-tag">IA Generativa</span>
-          <span class="card-icon">🎨</span>
-        </div>
-        <h2 class="card-title">GANs: Máquinas que Crean</h2>
-        <p class="card-body">Ian Goodfellow, en una discusión de bar en Montreal, concibe las Redes Generativas Adversariales (GANs). Escribe el código esa misma noche. En una GAN, dos redes compiten: un generador crea contenido falso y un discriminador intenta detectar lo falso. El juego adversarial produce imágenes, audio y video sintéticos de calidad fotorrealista.</p>
-        <div class="card-quote">"Lo escribí en una sola noche después de discutir la idea con amigos en un bar."</div>
-        <div class="card-impact">
-          <span class="impact-label">Impacto</span>
-          <div class="impact-stars">★★★★★</div>
-        </div>
-        <button class="card-expand">Leer más</button>
-        <div class="card-extra">
-          <p>Las GANs generaron uno de los papers más citados de la historia de la IA con más de 66,000 citas. Yann LeCun las describió como "la idea más interesante en machine learning en los últimos 20 años". Las faces sintéticas de StyleGAN2 son prácticamente indistinguibles de las reales. Las GANs sentaron las bases de la IA generativa moderna, incluyendo los modelos de difusión que vendrían después.</p>
-        </div>
-      </div>
-    </article>
+    </div>
 
-    <article class="timeline-item left" data-era="moderna" data-year="2016">
-      <div class="tl-connector"></div>
-      <div class="tl-node">
-        <div class="node-dot"></div>
-        <div class="node-year">2016</div>
+    <div class="evento">
+      <div class="año">2012</div>
+      <div class="contenido">
+        <h2>AlexNet — La revolución del Deep Learning</h2>
+        <p>Una red neuronal llamada AlexNet gana una competencia de imágenes con ventaja enorme. El Deep Learning despega.</p>
+        <button onclick="mostrarMas(this)">Ver más</button>
+        <p class="extra">A partir de aquí, Google, Facebook y Microsoft empezaron a invertir masivamente en inteligencia artificial.</p>
       </div>
-      <div class="tl-card highlight-card">
-        <div class="card-header">
-          <span class="card-tag">⚡ Hito Histórico</span>
-          <span class="card-icon">🎯</span>
-        </div>
-        <h2 class="card-title">AlphaGo Derrota a Lee Sedol</h2>
-        <p class="card-body">DeepMind's AlphaGo derrota a Lee Sedol, campeón mundial de Go, 4-1. El Go tiene más posiciones posibles que átomos en el universo observable; se creía que una máquina tardaría décadas en dominarlo. AlphaGo usó aprendizaje por refuerzo y redes neuronales profundas. El movimiento 37 del Juego 2 —considerado "sobrehumano"— dejó a los expertos sin palabras.</p>
-        <div class="card-impact">
-          <span class="impact-label">Impacto</span>
-          <div class="impact-stars">★★★★★</div>
-        </div>
-        <button class="card-expand">Leer más</button>
-        <div class="card-extra">
-          <p>Lee Sedol, tras perder los primeros tres partidos, ganó el cuarto con un movimiento que AlphaGo no había contemplado. Fue su única victoria y la describió como "la más valiosa de mi vida". En 2019, Sedol anunció su retiro del Go profesional, citando a la IA como invencible. AlphaGo Zero (2017) aprendió solo desde cero en 3 días y derrotó a AlphaGo por 100-0.</p>
-        </div>
-      </div>
-    </article>
+    </div>
 
-    <article class="timeline-item right" data-era="moderna" data-year="2017">
-      <div class="tl-connector"></div>
-      <div class="tl-node">
-        <div class="node-dot"></div>
-        <div class="node-year">2017</div>
+    <div class="evento">
+      <div class="año">2022</div>
+      <div class="contenido">
+        <h2>ChatGPT — La IA para todos</h2>
+        <p>OpenAI lanza ChatGPT y en solo 2 meses tiene 100 millones de usuarios. La IA generativa llega al público general.</p>
+        <button onclick="mostrarMas(this)">Ver más</button>
+        <p class="extra">Fue la app de más rápido crecimiento en la historia. Cambió la forma en que el mundo ve la inteligencia artificial.</p>
       </div>
-      <div class="tl-card highlight-card">
-        <div class="card-header">
-          <span class="card-tag">⚡ Revolución</span>
-          <span class="card-icon">🔮</span>
-        </div>
-        <h2 class="card-title">"Attention Is All You Need": Los Transformers</h2>
-        <p class="card-body">Un equipo de Google Brain publica "Attention Is All You Need", introduciendo la arquitectura Transformer. Usando únicamente mecanismos de atención (sin recurrencia ni convolución), logran traducciones superiores con mayor eficiencia. Este paper de 8 investigadores cambia el paradigma fundamental del NLP y sienta las bases de todos los LLMs modernos: GPT, BERT, Claude, Gemini.</p>
-        <div class="card-impact">
-          <span class="impact-label">Impacto</span>
-          <div class="impact-stars">★★★★★</div>
-        </div>
-        <button class="card-expand">Leer más</button>
-        <div class="card-extra">
-          <p>El mecanismo de "self-attention" permite al modelo relacionar cualquier par de palabras en una secuencia independientemente de su distancia. Los 8 autores originales (Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser, Polosukhin) han fundado o cofundado múltiples startups de IA. Con más de 100,000 citas, es posiblemente el paper más influyente de la historia de la IA.</p>
-        </div>
-      </div>
-    </article>
+    </div>
 
-    <article class="timeline-item left" data-era="moderna" data-year="2018">
-      <div class="tl-connector"></div>
-      <div class="tl-node">
-        <div class="node-dot"></div>
-        <div class="node-year">2018</div>
-      </div>
-      <div class="tl-card">
-        <div class="card-header">
-          <span class="card-tag">Lenguaje Natural</span>
-          <span class="card-icon">📖</span>
-        </div>
-        <h2 class="card-title">BERT & GPT-1: La Era de los Pre-entrenados</h2>
-        <p class="card-body">OpenAI lanza GPT-1 (117M parámetros) usando Transformers para modelado de lenguaje no supervisado con fine-tuning. Semanas después, Google lanza BERT (340M parámetros), que usando representaciones bidireccionales rompe récords en 11 benchmarks de NLP simultáneamente. El paradigma "pre-entrenar y afinar" reemplaza el diseño de modelos específicos por tarea.</p>
-        <div class="card-impact">
-          <span class="impact-label">Impacto</span>
-          <div class="impact-stars">★★★★★</div>
-        </div>
-        <button class="card-expand">Leer más</button>
-        <div class="card-extra">
-          <p>BERT demostró que el pre-entrenamiento en texto sin etiquetar seguido de fine-tuning en tareas específicas podía superar modelos diseñados a medida. Esto democratizó el NLP: cualquier equipo con GPU podía fine-tunear BERT para su aplicación. GPT-1 estableció la arquitectura autoregresiva que OpenAI llevaría hasta GPT-4 y más allá, escalando parámetros en órdenes de magnitud.</p>
-        </div>
-      </div>
-    </article>
-
-    <article class="timeline-item right" data-era="moderna" data-year="2020">
-      <div class="tl-connector"></div>
-      <div class="tl-node">
-        <div class="node-dot"></div>
-        <div class="node-year">2020</div>
-      </div>
-      <div class="tl-card highlight-card">
-        <div class="card-header">
-          <span class="card-tag">⚡ Gran Salto</span>
-          <span class="card-icon">🌐</span>
-        </div>
-        <h2 class="card-title">GPT-3: El Lenguaje a Escala</h2>
-        <p class="card-body">OpenAI lanza GPT-3 con 175 mil millones de parámetros —100 veces más que GPT-2. Entrenado en 499 mil millones de tokens, puede escribir código, poemas, ensayos y responder preguntas con coherencia sorprendente. Su API genera una explosión de startups. Es el primer modelo que demuestra capacidades emergentes no programadas explícitamente: el modelo aprende traducciones sin entrenarse para ello.</p>
-        <div class="card-impact">
-          <span class="impact-label">Impacto</span>
-          <div class="impact-stars">★★★★★</div>
-        </div>
-        <button class="card-expand">Leer más</button>
-        <div class="card-extra">
-          <p>El paper de GPT-3 introdujo el concepto de "few-shot learning": con solo unos ejemplos en el prompt, el modelo puede adaptarse a nuevas tareas sin fine-tuning. Esto sugirió que la escala por sí sola podría producir inteligencia general. Sin embargo, también demostró limitaciones graves: razonamiento matemático deficiente, alucinations frecuentes, y sesgos incorporados en los datos de entrenamiento.</p>
-        </div>
-      </div>
-    </article>
-
-    <article class="timeline-item left" data-era="moderna" data-year="2021">
-      <div class="tl-connector"></div>
-      <div class="tl-node">
-        <div class="node-dot"></div>
-        <div class="node-year">2021</div>
-      </div>
-      <div class="tl-card">
-        <div class="card-header">
-          <span class="card-tag">IA Multimodal</span>
-          <span class="card-icon">🖼️</span>
-        </div>
-        <h2 class="card-title">DALL-E y CLIP: Texto que se Convierte en Arte</h2>
-        <p class="card-body">OpenAI presenta DALL-E, que genera imágenes desde descripciones textuales usando un Transformer entrenado en pares texto-imagen. Simultáneamente, CLIP aprende representaciones visuales desde texto supervisión natural. Juntos revolucionan la IA creativa. GitHub Copilot, basado en Codex (GPT-3 finetuned en código), comienza su beta, transformando la programación.</p>
-        <div class="card-impact">
-          <span class="impact-label">Impacto</span>
-          <div class="impact-stars">★★★★★</div>
-        </div>
-        <button class="card-expand">Leer más</button>
-        <div class="card-extra">
-          <p>DALL-E (una combinación de Salvador Dalí y WALL-E) podía generar imágenes de "un aguacate en forma de sillón" o "un bebé nabo caminando por el metro". El mundo artístico comenzó a debatir sobre creatividad, autoría y el futuro de los diseñadores gráficos. GitHub Copilot, por su parte, demostró que la IA podía aumentar significativamente la productividad de los programadores.</p>
-        </div>
-      </div>
-    </article>
-
-    <article class="timeline-item right" data-era="moderna" data-year="2022">
-      <div class="tl-connector"></div>
-      <div class="tl-node">
-        <div class="node-dot"></div>
-        <div class="node-year">2022</div>
-      </div>
-      <div class="tl-card highlight-card">
-        <div class="card-header">
-          <span class="card-tag">⚡ Revolución Popular</span>
-          <span class="card-icon">💥</span>
-        </div>
-        <h2 class="card-title">ChatGPT: La IA para Todos</h2>
-        <p class="card-body">OpenAI lanza ChatGPT el 30 de noviembre de 2022. Alcanza 1 millón de usuarios en 5 días y 100 millones en 2 meses —la aplicación de más rápido crecimiento en la historia. Usando RLHF (Reinforcement Learning from Human Feedback), logra conversaciones fluidas y útiles. Simultaneously, Stable Diffusion democratiza la generación de imágenes. La IA generativa entra a la cultura de masas.</p>
-        <div class="card-quote">"Es como hablar con el futuro." — millones de usuarios, diciembre 2022</div>
-        <div class="card-impact">
-          <span class="impact-label">Impacto</span>
-          <div class="impact-stars">★★★★★</div>
-        </div>
-        <button class="card-expand">Leer más</button>
-        <div class="card-extra">
-          <p>ChatGPT causó pánico en las universidades (¿escribirán los estudiantes sus propios ensayos?), en Hollywood (huelga de guionistas), en el periodismo, y en casi toda industria del conocimiento. Microsoft invirtió $10 mil millones en OpenAI e integró la tecnología en Bing y Office. Google declaró "código rojo" y aceleró el desarrollo de Bard/Gemini. El mundo cambió en un fin de semana.</p>
-        </div>
-      </div>
-    </article>
-
-    <article class="timeline-item left" data-era="moderna" data-year="2023">
-      <div class="tl-connector"></div>
-      <div class="tl-node">
-        <div class="node-dot"></div>
-        <div class="node-year">2023</div>
-      </div>
-      <div class="tl-card">
-        <div class="card-header">
-          <span class="card-tag">Competencia Global</span>
-          <span class="card-icon">🌍</span>
-        </div>
-        <h2 class="card-title">GPT-4, Claude y Gemini: La Carrera Armamentista</h2>
-        <p class="card-body">OpenAI lanza GPT-4, el primer modelo multimodal capaz de procesar imágenes y texto. Anthropic lanza Claude, enfocado en seguridad y alineación con valores humanos mediante "Constitutional AI". Google DeepMind lanza Gemini. Meta hace open-source LLaMA. Se desencadena la mayor carrera tecnológica desde la conquista espacial, con más de $40 mil millones invertidos en IA ese año.</p>
-        <div class="card-impact">
-          <span class="impact-label">Impacto</span>
-          <div class="impact-stars">★★★★★</div>
-        </div>
-        <button class="card-expand">Leer más</button>
-        <div class="card-extra">
-          <p>El debate sobre seguridad de la IA llegó al primer plano: un manifiesto pidiendo una pausa de 6 meses en el desarrollo de IA más avanzada que GPT-4 fue firmado por miles de investigadores, incluyendo Elon Musk y Steve Wozniak. Anthropic, fundada por ex-empleados de OpenAI preocupados por la seguridad, desarrolló "Constitutional AI" como método para alinear modelos con valores sin supervisión humana constante.</p>
-        </div>
-      </div>
-    </article>
-
-    <article class="timeline-item right" data-era="moderna" data-year="2024">
-      <div class="tl-connector"></div>
-      <div class="tl-node">
-        <div class="node-dot"></div>
-        <div class="node-year">2024</div>
-      </div>
-      <div class="tl-card">
-        <div class="card-header">
-          <span class="card-tag">Reasoning & Agentes</span>
-          <span class="card-icon">🤖</span>
-        </div>
-        <h2 class="card-title">Modelos de Razonamiento y IA Agentic</h2>
-        <p class="card-body">OpenAI lanza o1, un modelo con "chain-of-thought" extendido que "piensa antes de responder", alcanzando rendimiento de experto en matemáticas, física y código. Los agentes de IA —sistemas que usan herramientas, navegan la web y ejecutan tareas autónomamente— emergen como el siguiente gran paradigma. Geoffrey Hinton y John Hopfield reciben el Nobel de Física por sus contribuciones fundamentales.</p>
-        <div class="card-impact">
-          <span class="impact-label">Impacto</span>
-          <div class="impact-stars">★★★★★</div>
-        </div>
-        <button class="card-expand">Leer más</button>
-        <div class="card-extra">
-          <p>El modelo o1 de OpenAI alcanzó el percentil 89 en competencias de programación de la olimpiada y obtuvo mejores calificaciones que el 93% de los candidatos en el Bar Exam de EE.UU. Anthropic lanzó "computer use", permitiendo a Claude operar computadoras. Los debates sobre AGI (Inteligencia General Artificial) se intensificaron: algunas empresas predicen su arribo antes de 2030.</p>
-        </div>
-      </div>
-    </article>
-
-    <article class="timeline-item left" data-era="moderna" data-year="2025">
-      <div class="tl-connector"></div>
-      <div class="tl-node">
-        <div class="node-dot"></div>
-        <div class="node-year">2025</div>
-      </div>
-      <div class="tl-card future-card">
-        <div class="card-header">
-          <span class="card-tag">🔮 Presente</span>
-          <span class="card-icon">✨</span>
-        </div>
-        <h2 class="card-title">El Umbral: ¿En el Borde de la AGI?</h2>
-        <p class="card-body">Los modelos de IA superan a expertos humanos en benchmarks médicos, legales y científicos. Los agentes autónomos comienzan a realizar trabajo del conocimiento de forma independiente. La computación cuántica y los chips especializados (TPUs, NPUs) aceleran el entrenamiento. Gobiernos del mundo regulan la IA. El debate sobre AGI —y sus implicaciones existenciales— domina el discurso tecnológico y filosófico global.</p>
-        <div class="card-impact">
-          <span class="impact-label">Impacto</span>
-          <div class="impact-stars">★★★★★</div>
-        </div>
-        <button class="card-expand">Leer más</button>
-        <div class="card-extra">
-          <p>La pregunta ya no es si la IA transformará la civilización, sino cómo y a qué ritmo. La alineación —asegurar que los sistemas de IA actúen según los valores humanos— se convierte en la cuestión técnica más urgente. Desde Ada Lovelace imaginando que una máquina podría tejer patrones algebraicos hasta sistemas que escriben código, componen música y razonan sobre el mundo: la distancia recorrida en 180 años es el viaje más extraordinario de la inteligencia humana.</p>
-        </div>
-      </div>
-    </article>
-
-    <div class="timeline-end">
-      <div class="end-glow"></div>
-      <p class="end-text">La historia continúa...</p>
-      <div class="end-dots">
-        <span></span><span></span><span></span>
+    <div class="evento">
+      <div class="año">2025</div>
+      <div class="contenido">
+        <h2>Hoy — ¿El borde de la AGI?</h2>
+        <p>Los modelos de IA superan a expertos en medicina, derecho y código. El debate sobre la Inteligencia General es más serio que nunca.</p>
+        <button onclick="mostrarMas(this)">Ver más</button>
+        <p class="extra">La pregunta ya no es si la IA cambiará el mundo, sino cómo y qué tan rápido.</p>
       </div>
     </div>
 
   </main>
 
-  <!-- FOOTER -->
-  <footer id="footer">
-    <div class="footer-inner">
-      <p class="footer-title">IA: Una Historia del Pensamiento Artificial</p>
-      <p class="footer-sub">Desde los algoritmos de Ada Lovelace hasta los modelos de razonamiento de 2025</p>
-      <div class="footer-stats">
-        <div class="stat"><strong>180+</strong><span>años de historia</span></div>
-        <div class="stat"><strong>25+</strong><span>hitos clave</span></div>
-        <div class="stat"><strong>∞</strong><span>posibilidades futuras</span></div>
-      </div>
-    </div>
+  <footer>
+    <p>Hecho con HTML, CSS y JavaScript ✨</p>
   </footer>
 
-  <!-- Modal de imagen expandida (easter egg) -->
-  <div id="modal-overlay">
-    <div id="modal-content">
-      <button id="modal-close">✕</button>
-      <div id="modal-body"></div>
-    </div>
-  </div>
-
   <script src="script.js"></script>
+
 </body>
 </html>
